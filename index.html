@@ -1124,7 +1124,18 @@ select {
  dialog *{max-height:none!important;overflow:visible!important}
  dialog::backdrop{display:none!important}
 }
-</style></head><body><header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+</style><style>
+.profile-portrait { margin: 1rem 0 0; width: min(100%, 220px); }
+.profile-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; border: 1px solid #c8d1c6; }
+.profile-portrait figcaption { margin-top: .65rem; font: 500 .78rem/1.4 "Source Code Pro", monospace; color: #526451; }
+@media (max-width: 767px) {
+  #about > div { display: flex; flex-direction: column; gap: 1.5rem; }
+  #about > div > div { width: 100%; }
+  .profile-portrait { width: min(100%, 160px); }
+}
+@media print { .profile-portrait { width: 110px; break-inside: avoid; } }
+</style>
+</head><body><header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
     <div class="max-w-6xl mx-auto px-gutter-xl h-20 flex items-center justify-between gap-gutter-lg">
       <a href="#top" class="flex items-center gap-3 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded">
         <span class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-lg tracking-wide cursor-text" data-design-text-token="title-lg">MM</span>
@@ -1218,6 +1229,10 @@ select {
         <div class="col-span-4 flex flex-col gap-gutter-xs">
           <span class="font-mono text-mono-sm text-light-secondary cursor-text" data-design-text-token="mono-sm">01 / PROFILE</span>
           <h2 class="font-headline text-headline-lg text-light-on-surface cursor-text" data-design-text-token="headline-lg">About Me</h2>
+          <figure class="profile-portrait">
+            <img src="./michael-montoya-headshot.jpg" alt="Michael Aeron L. Montoya" width="500" height="500" loading="lazy">
+            <figcaption>Michael Aeron L. Montoya</figcaption>
+          </figure>
         </div>
 
         <div class="col-span-8 flex flex-col gap-gutter-lg">
